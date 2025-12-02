@@ -4,22 +4,12 @@ import { doc, getDoc, setDoc, deleteDoc } from 'firebase/firestore';
 
 type Portfolio = {
   name: string;
-  summary: string;       // 간단 소개
-  skills: string;        // 쉼표로 구분 문자열로 저장
-  experience: string;    // 경력
-  activities: string;    // 주요 활동
-  /**
-   * 포트폴리오 상단에 표시될 사용자 프로필 사진. DataURL 형식으로 저장됩니다.
-   */
+  summary: string;       
+  skills: string;        
+  experience: string;    
+  activities: string;    
   photo?: string;
-  /**
-   * 포트폴리오에 포함할 이미지입니다. 한 장만 업로드할 수 있으며 DataURL 문자열로 저장됩니다.
-   */
   images?: string;
-  /**
-   * 외부 링크 목록 (예: GitHub, Notion 등).
-   * 쉼표 또는 줄바꿈으로 구분된 문자열로 입력합니다.
-   */
   links?: string;
 };
 
@@ -83,26 +73,22 @@ const PortfolioEditor: React.FC<Props> = ({ uid, defaultName }) => {
       setValue((prev) => ({ ...prev, [key]: e.target.value }));
     };
 
-  /**
-   * 이미지 파일을 선택했을 때 호출됩니다. 선택된 이미지를 DataURL로 변환하여 images 필드에 추가합니다.
-   */
+  
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       const result = reader.result as string;
-      // 한 장만 저장하므로 기존 값은 덮어쓰기
+      
       setValue((prev) => ({ ...prev, images: result }));
     };
     reader.readAsDataURL(file);
-    // reset input so same file can be chosen again
+    
     e.target.value = '';
   };
 
-  /**
-   * 프로필 사진을 업로드합니다. 한 장만 선택되며 DataURL로 변환하여 photo 필드에 저장합니다.
-   */
+ 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -112,7 +98,7 @@ const PortfolioEditor: React.FC<Props> = ({ uid, defaultName }) => {
       setValue((prev) => ({ ...prev, photo: result }));
     };
     reader.readAsDataURL(file);
-    // reset input
+    
     e.target.value = '';
   };
 
@@ -236,7 +222,6 @@ const PortfolioEditor: React.FC<Props> = ({ uid, defaultName }) => {
               cursor: 'pointer',
             }}
             onClick={() => {
-              // 새 탭을 열고 이미지 컨텐츠를 직접 작성하여 표시합니다.
               const newWindow = window.open('', '_blank');
               if (newWindow) {
                 newWindow.document.write(

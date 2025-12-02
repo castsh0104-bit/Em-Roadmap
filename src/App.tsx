@@ -52,7 +52,6 @@ function App() {
         if (!prof.completedActivities) prof.completedActivities = [];
         if (!prof.likedActivityIds) prof.likedActivityIds = [];
         setUserProfile(prof);
-        // 학기 정보가 없는 경우 온보딩이 필요합니다. 기존 사용자 데이터에는 grade만 있을 수 있습니다.
         setNeedsOnboarding(!prof.semester && !prof.grade);
       } else {
         setUserProfile(null);
@@ -165,7 +164,7 @@ function App() {
     );
   }
 
-  // 여기부터 로그인 + 프로필 있음
+  
   const isAdmin = userProfile.role === 'admin';
 
   return (

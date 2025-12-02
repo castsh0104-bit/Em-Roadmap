@@ -37,9 +37,7 @@ const MyPage: React.FC<MyPageProps> = ({ userProfile, uid, onToggleLike, onBack 
   const [likedActivities, setLikedActivities] = useState<ActivityWithMatchRate[]>([]);
   const [isLikeLoading, setIsLikeLoading] = useState(false);
 
-  /**
-   * 사용자의 역량과 활동의 요구 역량을 비교하여 구직 매칭률(0~100)을 계산합니다.
-   */
+  
   const getJobMatchRate = (activity: Activity, userCompetencies: Competency[]): number => {
     if (!userCompetencies?.length || !activity.requiredCompetencies?.length) return 0;
     const weightMap: Record<'상' | '중' | '하', number> = {
@@ -100,8 +98,8 @@ const MyPage: React.FC<MyPageProps> = ({ userProfile, uid, onToggleLike, onBack 
     fetchLiked();
   }, [activeTab, userProfile]);
 
-  // 역량 입력 UI가 변경되어 getPlaceholderText는 더 이상 사용하지 않습니다.
-  const getPlaceholderText = () => '';
+  
+  
 
   const handleCompetencyUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -116,22 +114,22 @@ const MyPage: React.FC<MyPageProps> = ({ userProfile, uid, onToggleLike, onBack 
     }
   };
 
-  // 역량 목록에 새 항목 추가
+  
   const handleAddCompetency = () => {
     setCompetencyEntries((prev) => [...prev, { name: '', level: '상' }]);
   };
 
-  // 역량 항목 삭제
+  
   const handleRemoveCompetency = (index: number) => {
     setCompetencyEntries((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // 역량 이름 수정
+ 
   const handleCompetencyNameChange = (index: number, value: string) => {
     setCompetencyEntries((prev) => prev.map((c, i) => (i === index ? { ...c, name: value } : c)));
   };
 
-  // 역량 숙련도 수정
+  
   const handleCompetencyLevelChange = (index: number, level: '상' | '중' | '하') => {
     setCompetencyEntries((prev) => prev.map((c, i) => (i === index ? { ...c, level } : c)));
   };
@@ -378,7 +376,6 @@ const MyPage: React.FC<MyPageProps> = ({ userProfile, uid, onToggleLike, onBack 
                 <ActivityCard
                   key={act.id}
                   activity={act}
-                  // 관심 활동 탭에서는 사용자 프로필의 역량(Competency 배열)을 그대로 전달합니다.
                   userCompetencies={userProfile.competencies || []}
                   isLiked={(userProfile.likedActivityIds || []).includes(act.id)}
                   onToggleLike={onToggleLike}

@@ -26,9 +26,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
   const [roadmapStep, setRoadmapStep] = useState<RoadmapStep | null>(null);
 
   //  매칭률 계산 함수
-  /**
-   * 사용자의 역량과 활동의 요구 역량을 비교하여 구직 매칭률(0~100)을 계산합니다.
-   */
+  
   const getJobMatchRate = (activity: Activity, userCompetencies: Competency[]): number => {
     if (!userCompetencies?.length || !activity.requiredCompetencies?.length) return 0;
     // 가중치 정의: 상=1, 중=0.66, 하=0.33
@@ -52,13 +50,12 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
   useEffect(() => {
     const fetchRoadmap = async () => {
       if (!userProfile.major) return;
-      // 로드맵 문서는 전공별로 저장되어 있습니다.
+      // 로드맵 문서는 전공별로 저장
       const roadmapId = userProfile.major.replace('/', ',');
       const ref = doc(db, 'roadmaps', roadmapId);
       const snap = await getDoc(ref);
       if (snap.exists()) {
         const data = snap.data() as { steps: RoadmapStep[] };
-        // 학기 정보가 있는 경우 학기에 맞춰 로드맵을 찾고, 없으면 학년으로 찾습니다.
         let current: RoadmapStep | null = null;
         if (userProfile.semester) {
           current =
@@ -80,7 +77,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
     fetchRoadmap();
   }, [userProfile.major, userProfile.semester, userProfile.grade]);
 
-  //  활동 불러오기 (전공 + 카테고리 기준)
+  //  활동 불러오기 
   useEffect(() => {
     const fetchActs = async () => {
       if (!userProfile.major) return;
@@ -126,7 +123,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
     );
   }, [userProfile.competencies]); 
 
-  //  화면에 보여줄 활동 계산 (검색 + 정렬)
+  //  화면에 보여줄 활동 계산 
   const displayedActivities = useMemo(() => {
     const lower = searchTerm.toLowerCase().trim();
     const filtered = activities.filter((a) => {
@@ -161,7 +158,6 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
           >
           {userProfile.name}님을 위한
           {(() => {
-            // 학기 정보가 있는 경우 "x학년 y학기", 졸업생은 5-0 또는 grade 5로 표현
             if (roadmapStep.semester) {
               const [g, s] = roadmapStep.semester.split('-');
               if (g === '5' || roadmapStep.grade === 5) {
@@ -169,11 +165,10 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
               }
               return ` ${g}학년 ${s}학기`;
             }
-            // 학기 정보가 없고 학년이 5면 졸업생
+            
             if (roadmapStep.grade === 5) {
               return ' 졸업생';
             }
-            // 기본: 학년만 표시
             return ` ${roadmapStep.grade}학년`;
           })()} 맞춤 로드맵
           </h2>

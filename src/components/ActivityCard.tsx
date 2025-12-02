@@ -85,10 +85,6 @@ const categoryClass = (c?: string) => {
 
 interface ActivityCardProps {
   activity: ActivityWithMatchRate;
-  /**
-   * 사용자의 역량 목록입니다. 각 항목은 스킬명과 숙련도를 포함하는 Competency 객체입니다.
-   * 기존 구현에서는 문자열 배열이었지만 숙련도 기반 매칭을 위해 구조를 변경했습니다.
-   */
   userCompetencies: Competency[];
   isLiked: boolean;
   onToggleLike: (id: string) => void;
@@ -99,7 +95,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({ activity, userCompetencies,
   const formattedDeadline = `${deadlineDate.getFullYear()}.${String(deadlineDate.getMonth() + 1).padStart(2, '0')}.${String(
     deadlineDate.getDate(),
   ).padStart(2, '0')}`;
-  // 사용자의 역량 이름을 소문자로 변환한 배열입니다.
+  
   const lowerUserCompetencies = (userCompetencies || []).map((c) => c.name.toLowerCase());
   const { jobMatchRate, matchLevel } = activity;
 

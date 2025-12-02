@@ -10,7 +10,6 @@ interface OnboardingPageProps {
 }
 
 const OnboardingPage: React.FC<OnboardingPageProps> = ({ user, onComplete }) => {
-  // 선택한 학기를 저장합니다. 예: "1-1" = 1학년 1학기, "3-2" = 3학년 2학기, "5-0" = 졸업생
   const [semester, setSemester] = useState('');
   const [major, setMajor] = useState('');
   const [loading, setLoading] = useState(false);
@@ -32,7 +31,6 @@ const OnboardingPage: React.FC<OnboardingPageProps> = ({ user, onComplete }) => 
         ...(snap.exists() ? (snap.data() as UserProfile) : {}),
         name: snap.exists() ? (snap.data() as UserProfile).name : user.displayName || '이름 없음',
         email: snap.exists() ? (snap.data() as UserProfile).email : user.email || '',
-        // 학기 정보는 문자열로 저장하고, 학년 숫자는 첫 번째 값으로 저장합니다.
         semester,
         grade: (() => {
           const parts = semester.split('-');

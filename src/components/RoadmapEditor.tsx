@@ -8,7 +8,7 @@ type Major = (typeof MAJORS)[number];
 
 const mapMajorToDocId = (m: string) => m.replace('/', ',');
 
-// 기본 로드맵 단계. 학년과 학기 모두 정의합니다. 학기 형식은 "학년-학기"로 저장합니다.
+
 const emptyStep: RoadmapStep = {
   grade: 1,
   semester: '1-1',
@@ -24,7 +24,6 @@ const RoadmapEditor: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [form, setForm] = useState<RoadmapStep>(emptyStep);
-  // 검색하려는 학기. 예: "1-1", "2-2". 빈 문자열이면 전체 학기를 표시합니다.
   const [searchSemester, setSearchSemester] = useState<string>('');
 
   // 로드맵 불러오기
@@ -45,7 +44,7 @@ const RoadmapEditor: React.FC = () => {
     fetchRoadmap(major);
   }, [major]);
 
-  // 선택된 학기에 따라 리스트를 필터링합니다. searchSemester가 비어 있으면 전체 학기를 표시합니다.
+ 
   const filtered = useMemo(
     () =>
       searchSemester
@@ -83,14 +82,11 @@ const RoadmapEditor: React.FC = () => {
       alert('제목은 필수입니다.');
       return;
     }
-    // 학년 및 학기 정보를 정수로 추출합니다.
     const gradeNum = Number(form.grade);
-    // 학기가 문자열로 전달될 수도 있으므로 이를 우선 사용하고, 없으면 grade+학기 선택을 조합합니다.
     let semesterStr: string;
     if (form.semester) {
       semesterStr = form.semester;
     } else {
-      // grade가 5면 학기를 0으로 설정하여 졸업생으로 취급합니다.
       const term = gradeNum === 5 ? 0 : (form as any).term || 1;
       semesterStr = `${gradeNum}-${term}`;
     }
@@ -109,7 +105,7 @@ const RoadmapEditor: React.FC = () => {
     const next = [...steps];
     if (editingIndex !== null) next[editingIndex] = payload;
     else next.push(payload);
-    // 학년과 학기(숫자) 기준으로 오름차순 정렬
+    
     next.sort((a, b) => {
       const [ga, ta] = a.semester ? a.semester.split('-').map((s) => Number(s)) : [a.grade || 0, 0];
       const [gb, tb] = b.semester ? b.semester.split('-').map((s) => Number(s)) : [b.grade || 0, 0];
@@ -181,7 +177,7 @@ const RoadmapEditor: React.FC = () => {
             <div key={i} className="activity-card">
               <span className="activity-type-badge">
                 {(() => {
-                  // 학기 정보가 있는 경우 학년+학기, 학년이 5면 졸업생
+                  
                   if (s.semester) {
                     const [gStr, termStr] = s.semester.split('-');
                     const g = Number(gStr);
@@ -189,7 +185,7 @@ const RoadmapEditor: React.FC = () => {
                     if (g === 5 || s.grade === 5) return '졸업생';
                     return `${g}학년 ${t}학기`;
                   }
-                  // 학기 정보가 없으면 학년 기반
+                  
                   return s.grade === 5 ? '졸업생' : `${s.grade}학년`;
                 })()}
               </span>
@@ -246,9 +242,7 @@ const RoadmapEditor: React.FC = () => {
               value={form.grade}
               onChange={(e) => {
                 const newGrade = Number(e.target.value);
-                // 학년을 업데이트하고, 학기 문자열도 함께 조정합니다.
                 updateFormField('grade', newGrade);
-                // 현재 학기 부분을 추출하여 새로운 학기 문자열 생성
                 const [, currentTermStr] = (form.semester || `${form.grade}-1`).split('-');
                 const termNum = newGrade === 5 ? 0 : Number(currentTermStr) || 1;
                 updateFormField('semester', `${newGrade}-${termNum}`);
@@ -268,7 +262,6 @@ const RoadmapEditor: React.FC = () => {
               <label>학기</label>
               <select
                 className="input"
-                // 학기 값은 semester 문자열에서 두 번째 부분을 사용합니다.
                 value={(form.semester || `${form.grade}-1`).split('-')[1]}
                 onChange={(e) => {
                   const term = Number(e.target.value);
